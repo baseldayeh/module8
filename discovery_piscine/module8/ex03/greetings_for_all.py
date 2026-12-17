@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-
-user_input = str(input("please enter your name :"))
 def greetings(name):
-    return name
-if user_input == "" or user_input == " ":
-    print("Hello, noble stranger.")
-else :
-    print(f"Hello, {greetings(user_input)}.")
+    if name is None:
+        print("noble stranger")
+    elif isinstance(name, str) and name.isalpha():
+        print(f"Hello, {name}.")
+    elif isinstance(name, int) and not isinstance(name, bool):
+        print("Error! It was not a name")
+    else:
+        print("noble stranger")
 
+
+greetings("Alexandra")
+greetings("Wil")
+greetings("")
+greetings(42)
